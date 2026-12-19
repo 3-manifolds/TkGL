@@ -15,6 +15,7 @@
 
 #include <Foundation/Foundation.h>   /* for NSRect */
 #include <OpenGL/OpenGL.h>
+#include <OpenGL/CGLRenderers.h>     /* for kCGLRendererGenericFloatID */
 #include <AppKit/NSOpenGL.h>
 #include <AppKit/NSView.h>
 #include <tkMacOSXInt.h>              /* for MacDrawable */
@@ -50,6 +51,11 @@ tkgl_pixelFormat(Tkgl *tkgl)
     attribs[na++] = NSOpenGLPFAAccelerated;
     attribs[na++] = NSOpenGLPFANoRecovery;
     */
+    /* Same variable that forces software rendering in Mesa (Linux, Windows) */
+    if (getenv("LIBGL_ALWAYS_SOFTWARE")) {
+        attribs[na++] = NSOpenGLPFARendererID;
+        attribs[na++] = kCGLRendererGenericFloatID;
+    }
     if (tkgl->rgbaFlag) {
         /* RGB[A] mode */
         attribs[na++] = NSOpenGLPFAColorSize;
